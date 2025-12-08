@@ -12,3 +12,13 @@ async def async_lechat_call(question, model, client):
         model=model,
         messages=[UserMessage(content=question)],
     )
+
+def async_ocr(file_content, model, client):
+    return  client.ocr.process(
+        model=model,
+        document={
+            "type": "document_url",
+            "document_url": f"data:application/pdf;base64,{file_content}"
+        },
+        include_image_base64=True
+    )

@@ -22,6 +22,8 @@ from args_parser import parse_args
 from parse_csv import parse_csv
 from mistral_calls import initiate_client
 from benchmarks import *
+import os
+import random
 
 
 def main(logger):
@@ -41,6 +43,10 @@ def main(logger):
         else:
             csv_file=args.csv_file
         csv_records = parse_csv(logger, csv_file, args.queries, args.tool)
+    elif args.tool == "ocr":
+        r = random.randint(0, args.queries)
+        files_list = os.listdir("resources/pdf/")[r:r+args.queries]
+        logger.info("Using OCR")
     else:
         logger.error("Tool not supported")
         exit(1)
@@ -54,11 +60,14 @@ def main(logger):
         output_file.flush()
 
         # Run benchmark
-        asyncio.run(bench_lechat_completions(logger, args.parallel_queries, csv_records, args.model,
+        if args.tool == "completions" or args.tool == "summarize" or args.tool == "translate":
+            asyncio.run(bench_lechat_completions(logger, args.parallel_queries, csv_records, args.model,
                                                  client, output_file, args.register_answers, args.output_answer_file, args.tool))
+        elif args.tool == "ocr":
+            asyncio.run(bench_ocr(logger, args.parallel_queries, args.model, files_list,
+                                         client, output_file, args.register_answers, args.output_answer_file, args.tool))
 
         # TODO: Add other benchmarks here
-
 
 if __name__ == "__main__":
     # Prepare logger

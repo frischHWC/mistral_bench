@@ -42,7 +42,9 @@ def parse_csv(logger, csv_file, sample_size, tool):
                 missing_columns = expected_columns - actual_columns
                 logger.error(f"CSV file is missing required columns: {missing_columns}")
                 raise ValueError(f"CSV file is missing required columns: {missing_columns}")
-            
+
+
+
             for row in reader:
                 try:
                     if tool == "completions":

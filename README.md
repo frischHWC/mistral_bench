@@ -70,3 +70,11 @@ Its goal is to have long input token and long output token.
 ```bash
 python main.py --api-key="${YOUR_MISTRAL_API_KEY}" --tool="translate"
 ```
+
+### OCR
+
+This bench launch a set of pdf files to be analyzed by the OCR and get results back.
+
+```bash
+python main.py --api-key="${YOUR_MISTRAL_API_KEY}" --tool="ocr"
+```
